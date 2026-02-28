@@ -1,41 +1,51 @@
-# Next.js on Netlify Platform Starter
+# VendorGrowth AI - SaaS Revenue & Retention Platform
 
-[Live Demo](https://nextjs-platform-starter.netlify.app/)
+Enterprise-focused SaaS web application for restaurants, retail chains, and service providers doing $100k+ monthly revenue.
 
-A modern starter based on Next.js 14 (App Router), Tailwind, and [Netlify Core Primitives](https://docs.netlify.com/core/overview/#develop) (Edge Functions, Image CDN, Blob Store).
+## What this build includes
 
-In this site, Netlify Core Primitives are used both implictly for running Next.js features (e.g. Route Handlers, image optimization via `next/image`, and more) and also explicitly by the user code.
+- **AI Vendor Dashboard**: revenue analytics, CLV, churn detection, top products/services, and predictive revenue forecast.
+- **Customer Intelligence**: high-value, at-risk, and inactive segmentation with AI re-engagement actions.
+- **Automated Campaigns**: trigger-based campaign templates (30-day inactivity, upsell, smart discounting).
+- **ROI Tracking**: campaign-level revenue generated and ROI multiple.
+- **Integrations Module**: POS + Stripe + CRM integration placeholders.
+- **Multi-tenant Access**: token payload includes `tenantId`; APIs are tenant-scoped.
+- **Authentication**: signed bearer token (JWT-like HMAC).
+- **Admin Panel**: subscription monitoring and portfolio MRR view.
+- **Pricing/Billing**: 14-day free trial + **$5,000/mo Premium Growth** tier, Stripe-ready flag via env.
 
-Implicit usage means you're using any Next.js functionality and everything "just works" when deployed - all the plumbing is done for you. Explicit usage is framework-agnostic and typically provides more features than what Next.js exposes.
+## Demo Accounts
 
-## Deploying to Netlify
+- Vendor owner: `owner@northstar-vendors.com`
+- Platform admin: `admin@vendorgrowth.ai`
+- Password: `Growth2026!`
 
-This site requires [Netlify Next Runtime v5](https://docs.netlify.com/frameworks/next-js/overview/) for full functionality. That version is now being gradually rolled out to all Netlify accounts.
+## API Routes
 
-After deploying via the button below, please visit the **Site Overview** page for your new site to check whether it is already using the v5 runtime. If not, you'll be prompted to opt-in to to v5.
+- `POST /api/auth/login` - authenticate and issue signed token.
+- `GET /api/dashboard` - tenant dashboard data.
+- `GET /api/campaigns` - campaign templates.
+- `GET /api/subscription` - billing plan metadata.
+- `GET /api/admin/vendors` - admin-only multi-tenant subscription data.
 
-[![Deploy to Netlify](https://www.netlify.com/img/deploy/button.svg)](https://app.netlify.com/start/deploy?repository=https://github.com/netlify-templates/next-platform-starter)
+## Tech Stack
 
-## Developing Locally
+- **Frontend**: Next.js + React (App Router)
+- **Backend**: Next.js Route Handlers (Node runtime)
+- **Database Layer**: structured for PostgreSQL-backed multi-tenant models (demo uses seeded service layer)
+- **Auth**: signed token strategy (HMAC)
 
-1. Clone this repository, then run `npm install` in its root directory.
+## Local Run
 
-2. For the starter to have full functionality locally (e.g. edge functions, blob store), please ensure you have an up-to-date version of Netlify CLI. Run:
-
+```bash
+npm install
+npm run dev
 ```
-npm install netlify-cli@latest -g
-```
 
-3. Link your local repository to the deployed Netlify site. This will ensure you're using the same runtime version for both local development and your deployed site.
+Open `http://localhost:3000`.
 
-```
-netlify link
-```
+## Environment Variables
 
-4. Then, run the Next.js development server via Netlify CLI:
-
-```
-netlify dev
-```
-
-If your browser doesn't navigate to the site automatically, visit [localhost:8888](http://localhost:8888).
+- `JWT_SECRET` - signing secret for auth tokens.
+- `DATABASE_URL` - Postgres connection string (when wiring real DB).
+- `STRIPE_SECRET_KEY` - enables live Stripe billing flag in subscription API.

@@ -1,29 +1,25 @@
 import '../styles/globals.css';
-import { Footer } from '../components/footer';
-import { Header } from '../components/header';
 
 export const metadata = {
-    title: {
-        template: '%s | Netlify',
-        default: 'Netlify Starter'
-    }
+  title: {
+    template: '%s | VendorGrowth AI',
+    default: 'VendorGrowth AI'
+  }
 };
 
 export default function RootLayout({ children }) {
-    return (
-        <html lang="en">
-            <head>
-                <link rel="icon" href="/favicon.svg" sizes="any" />
-            </head>
-            <body className="antialiased text-white bg-blue-900">
-                <div className="flex flex-col min-h-screen px-6 bg-noise sm:px-12">
-                    <div className="flex flex-col w-full max-w-5xl mx-auto grow">
-                        <Header />
-                        <main className="grow">{children}</main>
-                        <Footer />
-                    </div>
-                </div>
-            </body>
-        </html>
-    );
+  return (
+    <html lang="en">
+      <head>
+        <link rel="icon" href="/favicon.svg" sizes="any" />
+      </head>
+      <body className="app-shell antialiased">
+        <header className="max-w-6xl mx-auto px-6 py-8 w-full">
+          <p className="text-sm text-slate-400">VendorGrowth AI</p>
+          <p className="text-lg font-semibold">Enterprise Revenue Intelligence Suite</p>
+        </header>
+        <main className="max-w-6xl mx-auto px-6 w-full">{children}</main>
+      </body>
+    </html>
+  );
 }
